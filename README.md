@@ -1,32 +1,49 @@
-❤️ Heart Disease Risk Predictor
+# ❤️ Heart Disease Risk Predictor
 
-A full-stack, production-ready web application that predicts cardiovascular disease risk using machine learning, provides explainable AI insights, and recommends nearby cardiologists.
+A full-stack, production-ready web application that predicts
+cardiovascular disease risk using Machine Learning, provides Explainable
+AI insights, and recommends nearby cardiologists.
 
-🏗️ Architecture
-┌─────────────────┐      ┌──────────────────────┐      ┌─────────────────┐
-│    Frontend     │ ───▶ │       Backend        │ ───▶ │    ML Service   │
-│  React + Vite   │      │  Spring Boot (Java)  │      │ FastAPI (Python)│
-│     :5173       │      │        :8080         │      │      :8000      │
-└─────────────────┘      └──────────────────────┘      └─────────────────┘
-                                  │
-                          Firebase Auth + Firestore
+------------------------------------------------------------------------
 
-📁 Project Structure
-Heart Disease 2.0/
-├── frontend/      # React + Vite + TypeScript UI
-├── backend/       # Spring Boot REST API + Firebase Auth
-└── ml-service/    # FastAPI prediction microservice + ML model
+## 🏗️ Architecture
 
-⚙️ Prerequisites
-| Tool    | Version Required  |
-| ------- | ----------------- |
-| Node.js | 20.19+ or 22.12+  |
-| Java    | 17+               |
-| Python  | 3.9+              |
-| Maven   | Included via mvnw |
+    ┌───────────────┐        ┌────────────────────┐        ┌───────────────┐
+    │   Frontend    │ -----> │      Backend       │ -----> │  ML Service   │
+    │ React + Vite  │        │ Spring Boot (Java) │        │ FastAPI       │
+    │   :5173       │        │      :8080         │        │    :8000      │
+    └───────────────┘        └────────────────────┘        └───────────────┘
+                                   │
+                                   ▼
+                        Firebase Auth + Firestore
 
-🚀 Getting Started
-1️⃣ Start ML Service (FastAPI)
+------------------------------------------------------------------------
+
+## 📁 Project Structure
+
+    Heart-Disease-Risk-Predictor/
+    ├── frontend/      # React + Vite + TypeScript UI
+    ├── backend/       # Spring Boot REST API + Firebase Auth
+    └── ml-service/    # FastAPI prediction microservice + ML model
+
+------------------------------------------------------------------------
+
+## ⚙️ Prerequisites
+
+  Tool      Version Required
+  --------- -------------------
+  Node.js   20.19+ or 22.12+
+  Java      17+
+  Python    3.9+
+  Maven     Included via mvnw
+
+------------------------------------------------------------------------
+
+## 🚀 Getting Started
+
+### 1️⃣ Start ML Service (FastAPI)
+
+``` bash
 cd ml-service
 python -m venv venv
 
@@ -38,16 +55,22 @@ source venv/bin/activate
 
 pip install -r requirements.txt
 uvicorn main:app --host 0.0.0.0 --port 8000
+```
 
-2️⃣ Start Backend (Spring Boot)
-⚠️ Required: Place your Firebase service account JSON inside:
+------------------------------------------------------------------------
+
+### 2️⃣ Start Backend (Spring Boot)
+
+Place your Firebase service account JSON inside:
+
 backend/src/main/resources/
-File example:
-heart-disease2-0-firebase-adminsdk-xxxxx.json
-Get it from:
-Firebase Console → Project Settings → Service Accounts → Generate new private key
+
+Get it from: Firebase Console → Project Settings → Service Accounts →
+Generate new private key
 
 Run backend:
+
+``` bash
 cd backend
 
 # Windows
@@ -55,41 +78,67 @@ cd backend
 
 # Mac/Linux
 ./mvnw spring-boot:run
+```
 
-3️⃣ Start Frontend (React + Vite)
+------------------------------------------------------------------------
+
+### 3️⃣ Start Frontend (React + Vite)
+
+``` bash
 cd frontend
 npm install
 npm run dev
+```
 
-Open in browser:
-http://localhost:5173
+Open in browser: http://localhost:5173
 
-🔑 Environment Variables
+------------------------------------------------------------------------
+
+## 🔑 Environment Variables
+
+Create file:
+
 frontend/.env.local
+
 Add:
+
 VITE_API_BASE_URL=http://localhost:8080
-⚠️ .env.local is gitignored and must be created manually after cloning
 
-✨ Features
+------------------------------------------------------------------------
 
-🔐 Firebase Authentication (Secure phone login)
+## ✨ Features
 
-🤖 ML Risk Prediction (Probability score output)
+-   🔐 Firebase Authentication (Secure phone login)
+-   🤖 ML Risk Prediction with probability score
+-   📊 SHAP Explainability (Feature importance chart)
+-   🩺 City-based cardiologist recommendations
+-   📱 Responsive design (Mobile + Desktop)
+-   ⚡ Real-time loading with health tips
 
-📊 SHAP Explainability (Feature importance visualization)
+------------------------------------------------------------------------
 
-🩺 City-Based Cardiologist Recommendations
+## 🛠️ Tech Stack
 
-📱 Fully Responsive Design
+  Layer        Technology
+  ------------ ---------------------------------------------------------
+  Frontend     React 18, TypeScript, Vite, Tailwind CSS, Framer Motion
+  Backend      Spring Boot 3, Java 17, Firebase Admin SDK
+  ML Service   Python, FastAPI, scikit-learn, SHAP, PyTorch
+  Auth & DB    Firebase Authentication, Firestore
 
-⚡ Real-Time Loading with Health Tips Animation
+------------------------------------------------------------------------
 
-🛠️ Tech Stack
+## ⚠️ Important Notes
 
-| Layer      | Technology                                              |
-| ---------- | ------------------------------------------------------- |
-| Frontend   | React 18, TypeScript, Vite, Tailwind CSS, Framer Motion |
-| Backend    | Spring Boot 3, Java 17, Firebase Admin SDK              |
-| ML Service | Python, FastAPI, scikit-learn, SHAP, PyTorch            |
-| Auth & DB  | Firebase Authentication, Firestore                      |
+-   Never commit Firebase service account JSON files.
+-   Never commit trained model (\*.pkl) files.
+-   Start services in order:
+    1.  ML Service
+    2.  Backend
+    3.  Frontend
 
+------------------------------------------------------------------------
+
+## 📄 License
+
+MIT License --- free to use and modify.
