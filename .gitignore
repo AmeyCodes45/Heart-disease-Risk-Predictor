@@ -1,0 +1,140 @@
+# ══════════════════════════════════════════════════════
+#  Heart Disease 2.0 — Root .gitignore
+#  Covers: frontend (Vite/React), backend (Spring Boot),
+#          ml-service (Python/FastAPI)
+# ══════════════════════════════════════════════════════
+
+
+# ──────────────────────────────────────────────────────
+# ENVIRONMENT & SECRETS  (NEVER commit these)
+# ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example          # keep the example template if you have one
+*.pem
+*.key
+*.p12
+*.jks
+application-secret.yml
+application-secret.yaml
+
+
+# ──────────────────────────────────────────────────────
+# FRONTEND  (frontend/)
+# ──────────────────────────────────────────────────────
+
+# Node dependencies
+frontend/node_modules/
+
+# Vite / build output
+frontend/dist/
+frontend/build/
+frontend/.vite/
+
+# Misc
+frontend/.cache/
+frontend/*.local
+
+
+# ──────────────────────────────────────────────────────
+# BACKEND  (backend/)  — Spring Boot / Maven
+# ──────────────────────────────────────────────────────
+
+# Maven build output
+backend/target/
+
+# Maven wrapper jar (only the jar, keep the scripts)
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Explainer / ML model pickle stored in backend
+backend/explainer.pkl
+
+# Compiled classes
+backend/**/*.class
+
+# Log files
+backend/**/*.log
+backend/logs/
+
+
+# ──────────────────────────────────────────────────────
+# ML-SERVICE  (ml-service/)  — Python / FastAPI
+# ──────────────────────────────────────────────────────
+
+# Python cache
+ml-service/__pycache__/
+ml-service/**/__pycache__/
+ml-service/**/*.py[cod]
+ml-service/**/*.pyo
+
+# Virtual environments
+ml-service/venv/
+ml-service/.venv/
+ml-service/env/
+
+# Trained model files (can be large — store in DVC / S3 instead)
+# Comment out the line below if you WANT to commit the models
+ml-service/**/*.pkl
+ml-service/**/*.h5
+ml-service/**/*.pt
+ml-service/**/*.onnx
+ml-service/**/*.joblib
+
+# FastAPI / uvicorn logs
+ml-service/**/*.log
+
+
+# ──────────────────────────────────────────────────────
+# OPERATING SYSTEM
+# ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# ──────────────────────────────────────────────────────
+# IDEs & EDITORS
+# ──────────────────────────────────────────────────────
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# IntelliJ / WebStorm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse / STS (Spring Tool Suite)
+.classpath
+.project
+.settings/
+.springBeans
+.sts4-cache
+.apt_generated
+.factorypath
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+
+# ──────────────────────────────────────────────────────
+# MISC
+# ──────────────────────────────────────────────────────
+*.tmp
+*.bak
+*.swp
+*.orig
+# Security — Firebase / service accounts
+backend/src/main/resources/*firebase*.json
+
+# Root logs
+*.log
+logs/
+
+
+backend/src/main/resources/*firebase*.json
